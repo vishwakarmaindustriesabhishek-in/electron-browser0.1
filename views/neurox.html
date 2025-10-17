@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroX AI - vOrbit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .neurox-header {
+      background: linear-gradient(135deg, #4a9eff 0%, #7b68ee 100%);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .neurox-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .neurox-header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .neurox-header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 80%;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .message.user .message-avatar {
+      background-color: #4a9eff;
+    }
+
+    .message.ai .message-avatar {
+      background: linear-gradient(135deg, #7b68ee, #4a9eff);
+    }
+
+    .message-content {
+      background-color: #2a2a2a;
+      padding: 12px 16px;
+      border-radius: 16px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .message.user .message-content {
+      background-color: #4a9eff;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .quick-action-btn {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .quick-action-btn:hover {
+      background-color: #3a3a3a;
+      border-color: #4a9eff;
+      transform: translateY(-2px);
+    }
+
+    .quick-action-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .quick-action-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .quick-action-desc {
+      font-size: 12px;
+      color: #808080;
+    }
+
+    .chat-input-container {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .chat-input-container:focus-within {
+      border-color: #4a9eff;
+      box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.1);
+    }
+
+    .chat-input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      resize: none;
+      max-height: 120px;
+    }
+
+    .chat-input::placeholder {
+      color: #808080;
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4a9eff, #7b68ee);
+      border: none;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .send-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #808080;
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .welcome-message {
+      text-align: center;
+      padding: 40px 20px;
+      color: #b0b0b0;
+    }
+
+    .welcome-message h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="neurox-header">
+    <img src="../icons/neurox.png" alt="NeuroX AI" class="neurox-logo">
+    <h1>NeuroX AI</h1>
+    <p>Your intelligent browsing assistant</p>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-message">
+        <h2>👋 Hello! I'm NeuroX</h2>
+        <p>How can I help you today?</p>
+      </div>
+    </div>
+
+    <div class="quick-actions" id="quickActions">
+      <button class="quick-action-btn" onclick="quickAction('summarize')">
+        <div class="quick-action-icon">📝</div>
+        <div class="quick-action-title">Summarize Page</div>
+        <div class="quick-action-desc">Get a quick summary of the current page</div>
+      </button>
+      
+      <button class="quick-action-btn" onclick="quickAction('translate')">
+        <div class="quick-action-icon">🌐</div>
+        <div class="quick-action-title">Translate</div>
+        <div class="quick-action-desc">Translate this page to another language</div>
+      </button>
+      
+      <button class="quick-action-btn" onclick="quickAction('explain')">
+        <div class="quick-action-icon">💡</div>
+        <div class="quick-action-title">Explain</div>
+        <div class="quick-action-desc">Explain complex topics simply</div>
+      </button>
+      
+      <button class="quick-action-btn" onclick="quickAction('search')">
+        <div class="quick-action-icon">🔍</div>
+        <div class="quick-action-title">Smart Search</div>
+        <div class="quick-action-desc">Search with natural language</div>
+      </button>
+    </div>
+
+    <div class="chat-input-container">
+      <textarea 
+        class="chat-input" 
+        id="chatInput" 
+        placeholder="Ask NeuroX anything..."
+        rows="1"
+        onkeypress="handleKeyPress(event)"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        ➤
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const quickActions = document.getElementById('quickActions');
+
+    function addMessage(content, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+      
+      messageDiv.innerHTML = `
+        <div class="message-avatar">${isUser ? '👤' : '🤖'}</div>
+        <div class="message-content">${content}</div>
+      `;
+      
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      
+      // Hide quick actions after first message
+      if (quickActions.style.display !== 'none') {
+        quickActions.style.display = 'none';
+      }
+    }
+
+    function showTypingIndicator() {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message ai';
+      typingDiv.id = 'typingIndicator';
+      typingDiv.innerHTML = `
+        <div class="message-avatar">🤖</div>
+        <div class="message-content typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      chatMessages.appendChild(typingDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const indicator = document.getElementById('typingIndicator');
+      if (indicator) {
+        indicator.remove();
+      }
+    }
+
+    async function sendMessage() {
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      addMessage(message, true);
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+
+      // Show typing indicator
+      showTypingIndicator();
+
+      // Simulate AI response (replace with actual API call)
+      setTimeout(() => {
+        removeTypingIndicator();
+        const response = generateResponse(message);
+        addMessage(response);
+      }, 1500);
+    }
+
+    function generateResponse(message) {
+      const responses = [
+        "I'm NeuroX AI, currently in development. Full AI features will be available soon! In the meantime, I can help you navigate vOrbit.",
+        "That's an interesting question! The NeuroX AI integration is being developed to provide intelligent browsing assistance.",
+        "I'm here to help! Once fully integrated, I'll be able to assist with page summaries, translations, and much more.",
+        "Great question! The NeuroX AI system will soon offer advanced features like content analysis, smart search, and personalized recommendations."
+      ];
+      return responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    function quickAction(action) {
+      const actions = {
+        summarize: "Please summarize the current page for me",
+        translate: "Translate this page to Spanish",
+        explain: "Explain this topic in simple terms",
+        search: "Search for information about AI browsers"
+      };
+      
+      chatInput.value = actions[action];
+      sendMessage();
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    // Auto-resize textarea
+    chatInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  </script>
+</body>
+</html>

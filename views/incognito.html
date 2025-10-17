@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Browsing - vOrbit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .incognito-container {
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .incognito-icon {
+      font-size: 120px;
+      margin-bottom: 30px;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #b0b0b0;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .info-box h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #4a9eff;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .info-list li {
+      padding: 12px 0;
+      padding-left: 30px;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #b0b0b0;
+    }
+
+    .info-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4a9eff;
+      font-weight: bold;
+    }
+
+    .warning-box {
+      background-color: rgba(255, 152, 0, 0.1);
+      border: 1px solid rgba(255, 152, 0, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .warning-box h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: #ff9800;
+    }
+
+    .warning-box p {
+      font-size: 13px;
+      color: #b0b0b0;
+      line-height: 1.6;
+    }
+
+    .search-container {
+      margin-top: 40px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 600px;
+      padding: 16px 24px;
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      color: #ffffff;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:focus {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #4a9eff;
+      box-shadow: 0 0 0 4px rgba(74, 158, 255, 0.2);
+    }
+
+    .search-box::placeholder {
+      color: #808080;
+    }
+  </style>
+</head>
+<body>
+  <div class="incognito-container">
+    <div class="incognito-icon">🕶️</div>
+    
+    <h1>You're browsing privately</h1>
+    
+    <p class="subtitle">
+      vOrbit won't save your browsing history, cookies, or site data from this session.
+    </p>
+
+    <div class="info-box">
+      <h2>What Private Browsing Does</h2>
+      <ul class="info-list">
+        <li>Your browsing history won't be saved</li>
+        <li>Cookies and site data are deleted when you close all private windows</li>
+        <li>Information you enter in forms won't be saved</li>
+        <li>Bookmarks you create will be kept</li>
+        <li>Downloads will be saved to your computer</li>
+      </ul>
+    </div>
+
+    <div class="warning-box">
+      <h3>⚠️ Private Browsing Doesn't Make You Anonymous</h3>
+      <p>
+        Your activity might still be visible to websites you visit, your employer or school, 
+        and your internet service provider. To hide your IP address and encrypt your traffic, 
+        use a VPN.
+      </p>
+    </div>
+
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-box" 
+        placeholder="Search privately or enter a URL..."
+        id="privateSearch"
+      >
+    </div>
+  </div>
+
+  <script>
+    // Handle search
+    const searchBox = document.getElementById('privateSearch');
+    if (searchBox) {
+      searchBox.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          const query = searchBox.value.trim();
+          if (query) {
+            // Check if it's a URL
+            if (query.includes('.') && !query.includes(' ')) {
+              window.location.href = query.startsWith('http') ? query : 'https://' + query;
+            } else {
+              // Search on Google
+              window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

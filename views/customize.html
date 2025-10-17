@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize - vOrbit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .customize-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .customize-header {
+      margin-bottom: 40px;
+    }
+
+    .customize-header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .customize-header p {
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+
+    .customize-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .customize-card {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .customize-card:hover {
+      background-color: #3a3a3a;
+      border-color: #4a9eff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(74, 158, 255, 0.2);
+    }
+
+    .card-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #4a9eff, #7b68ee);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-description {
+      font-size: 14px;
+      color: #b0b0b0;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .card-features {
+      list-style: none;
+      font-size: 13px;
+      color: #808080;
+    }
+
+    .card-features li {
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .card-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4a9eff;
+    }
+
+    button {
+      background-color: #4a9eff;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #3a8eef;
+    }
+
+    .preview-section {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .preview-section h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #4a9eff;
+    }
+
+    .theme-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .theme-option {
+      aspect-ratio: 16/9;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .theme-option:hover {
+      border-color: #4a9eff;
+      transform: scale(1.05);
+    }
+
+    .theme-option.active {
+      border-color: #4a9eff;
+      box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
+    }
+
+    .theme-dark {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    }
+
+    .theme-light {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+    }
+
+    .theme-blue {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    }
+
+    .theme-purple {
+      background: linear-gradient(135deg, #581c87 0%, #a855f7 100%);
+    }
+
+    .theme-name {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="customize-container">
+    <div class="customize-header">
+      <h1>🎨 Customize vOrbit</h1>
+      <p>Make vOrbit truly yours with these customization options</p>
+    </div>
+
+    <div class="preview-section">
+      <h2>Theme Preview</h2>
+      <div class="theme-preview">
+        <div class="theme-option theme-dark active" onclick="selectTheme('dark')">
+          <div class="theme-name">Dark</div>
+        </div>
+        <div class="theme-option theme-light" onclick="selectTheme('light')">
+          <div class="theme-name" style="color: #000;">Light</div>
+        </div>
+        <div class="theme-option theme-blue" onclick="selectTheme('blue')">
+          <div class="theme-name">Ocean Blue</div>
+        </div>
+        <div class="theme-option theme-purple" onclick="selectTheme('purple')">
+          <div class="theme-name">Purple Haze</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="customize-grid">
+      <div class="customize-card" onclick="openCustomization('themes')">
+        <div class="card-icon">🎨</div>
+        <div class="card-title">Themes & Colors</div>
+        <div class="card-description">
+          Customize the look and feel of vOrbit with themes, colors, and visual styles.
+        </div>
+        <ul class="card-features">
+          <li>Pre-built themes</li>
+          <li>Custom color picker</li>
+          <li>Dark/Light mode</li>
+          <li>Accent colors</li>
+        </ul>
+        <button>Customize Themes</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('layout')">
+        <div class="card-icon">📐</div>
+        <div class="card-title">Layout & Toolbar</div>
+        <div class="card-description">
+          Arrange your toolbar, tabs, and sidebar exactly how you want them.
+        </div>
+        <ul class="card-features">
+          <li>Toolbar customization</li>
+          <li>Tab bar position</li>
+          <li>Sidebar options</li>
+          <li>Compact mode</li>
+        </ul>
+        <button>Customize Layout</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('shortcuts')">
+        <div class="card-icon">⌨️</div>
+        <div class="card-title">Keyboard Shortcuts</div>
+        <div class="card-description">
+          Create custom keyboard shortcuts for all your favorite actions.
+        </div>
+        <ul class="card-features">
+          <li>Custom key bindings</li>
+          <li>Quick actions</li>
+          <li>Gesture controls</li>
+          <li>Command palette</li>
+        </ul>
+        <button>Customize Shortcuts</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('homepage')">
+        <div class="card-icon">🏠</div>
+        <div class="card-title">Homepage & New Tab</div>
+        <div class="card-description">
+          Design your perfect homepage and new tab page with widgets and shortcuts.
+        </div>
+        <ul class="card-features">
+          <li>Custom background</li>
+          <li>Quick links</li>
+          <li>Widgets</li>
+          <li>Search bar style</li>
+        </ul>
+        <button>Customize Homepage</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('fonts')">
+        <div class="card-icon">🔤</div>
+        <div class="card-title">Typography</div>
+        <div class="card-description">
+          Choose your preferred fonts and text sizes for better readability.
+        </div>
+        <ul class="card-features">
+          <li>Font family</li>
+          <li>Font size</li>
+          <li>Font weight</li>
+          <li>Line spacing</li>
+        </ul>
+        <button>Customize Fonts</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('icons')">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Icons & Buttons</div>
+        <div class="card-description">
+          Customize icons, buttons, and UI elements throughout the browser.
+        </div>
+        <ul class="card-features">
+          <li>Icon packs</li>
+          <li>Button styles</li>
+          <li>Toolbar icons</li>
+          <li>Custom badges</li>
+        </ul>
+        <button>Customize Icons</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('animations')">
+        <div class="card-icon">✨</div>
+        <div class="card-title">Animations & Effects</div>
+        <div class="card-description">
+          Control animations, transitions, and visual effects.
+        </div>
+        <ul class="card-features">
+          <li>Animation speed</li>
+          <li>Transition effects</li>
+          <li>Blur effects</li>
+          <li>Smooth scrolling</li>
+        </ul>
+        <button>Customize Effects</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('profiles')">
+        <div class="card-icon">👤</div>
+        <div class="card-title">User Profiles</div>
+        <div class="card-description">
+          Create multiple profiles with different settings and preferences.
+        </div>
+        <ul class="card-features">
+          <li>Multiple profiles</li>
+          <li>Profile switching</li>
+          <li>Separate settings</li>
+          <li>Profile icons</li>
+        </ul>
+        <button>Manage Profiles</button>
+      </div>
+
+      <div class="customize-card" onclick="openCustomization('advanced')">
+        <div class="card-icon">⚙️</div>
+        <div class="card-title">Advanced Customization</div>
+        <div class="card-description">
+          Deep customization options for power users and developers.
+        </div>
+        <ul class="card-features">
+          <li>Custom CSS</li>
+          <li>Custom scripts</li>
+          <li>Developer mode</li>
+          <li>Import/Export settings</li>
+        </ul>
+        <button>Advanced Options</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectTheme(theme) {
+      console.log('Selecting theme:', theme);
+      
+      // Update active state
+      document.querySelectorAll('.theme-option').forEach(option => {
+        option.classList.remove('active');
+      });
+      event.target.closest('.theme-option').classList.add('active');
+      
+      // Apply theme (will be implemented)
+      alert(`Theme "${theme}" selected! Full theme customization coming soon.`);
+    }
+
+    function openCustomization(type) {
+      console.log('Opening customization:', type);
+      alert(`${type.charAt(0).toUpperCase() + type.slice(1)} customization panel coming soon!`);
+      
+      // Will navigate to specific customization page
+      // window.location.href = `vorbit://customize/${type}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager - vOrbit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .task-manager-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      background-color: #2a2a2a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #404040;
+    }
+
+    th {
+      background-color: #3a3a3a;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    td {
+      font-size: 13px;
+    }
+
+    .process-name {
+      font-weight: 500;
+    }
+
+    .memory-bar {
+      width: 100px;
+      height: 6px;
+      background-color: #404040;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .memory-fill {
+      height: 100%;
+      background-color: #4a9eff;
+    }
+
+    button {
+      background-color: #f44336;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    button:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <div class="task-manager-container">
+    <h1>⚡ Task Manager</h1>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Process</th>
+          <th>Memory</th>
+          <th>CPU</th>
+          <th>Network</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="process-name">Browser Process</td>
+          <td>
+            <div class="memory-bar">
+              <div class="memory-fill" style="width: 45%;"></div>
+            </div>
+            <span style="font-size: 11px; color: #808080;">225 MB</span>
+          </td>
+          <td>12%</td>
+          <td>1.2 MB/s</td>
+          <td><button disabled>End Task</button></td>
+        </tr>
+        <tr>
+          <td class="process-name">Tab: Google</td>
+          <td>
+            <div class="memory-bar">
+              <div class="memory-fill" style="width: 30%;"></div>
+            </div>
+            <span style="font-size: 11px; color: #808080;">150 MB</span>
+          </td>
+          <td>5%</td>
+          <td>0.5 MB/s</td>
+          <td><button onclick="endTask(1)">End Task</button></td>
+        </tr>
+        <tr>
+          <td class="process-name">Tab: GitHub</td>
+          <td>
+            <div class="memory-bar">
+              <div class="memory-fill" style="width: 25%;"></div>
+            </div>
+            <span style="font-size: 11px; color: #808080;">125 MB</span>
+          </td>
+          <td>3%</td>
+          <td>0.2 MB/s</td>
+          <td><button onclick="endTask(2)">End Task</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function endTask(id) {
+      if (confirm('End this task?')) {
+        console.log('Ending task:', id);
+        alert('Task ended!');
+      }
+    }
+  </script>
+</body>
+</html>

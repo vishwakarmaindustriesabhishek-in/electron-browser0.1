@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - vOrbit</title>
+  <link rel="stylesheet" href="../src/renderer/css/pages/settings.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .settings-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .settings-header {
+      margin-bottom: 40px;
+    }
+
+    .settings-header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .settings-header p {
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+
+    .settings-nav {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid #404040;
+      margin-bottom: 30px;
+    }
+
+    .settings-nav-item {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      color: #b0b0b0;
+      cursor: pointer;
+      font-size: 14px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .settings-nav-item:hover {
+      color: #ffffff;
+    }
+
+    .settings-nav-item.active {
+      color: #4a9eff;
+      border-bottom-color: #4a9eff;
+    }
+
+    .settings-section {
+      display: none;
+    }
+
+    .settings-section.active {
+      display: block;
+    }
+
+    .setting-group {
+      background-color: #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .setting-group h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #404040;
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-info {
+      flex: 1;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .setting-description {
+      font-size: 12px;
+      color: #808080;
+    }
+
+    .setting-control {
+      margin-left: 20px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      background-color: #3a3a3a;
+      border: 1px solid #404040;
+      border-radius: 6px;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 14px;
+      min-width: 200px;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #4a9eff;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      background-color: #404040;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .toggle-switch.active {
+      background-color: #4a9eff;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(24px);
+    }
+
+    button {
+      background-color: #4a9eff;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #3a8eef;
+    }
+
+    button.secondary {
+      background-color: #3a3a3a;
+    }
+
+    button.secondary:hover {
+      background-color: #4a4a4a;
+    }
+
+    .color-picker {
+      width: 60px;
+      height: 36px;
+      border: 1px solid #404040;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="settings-header">
+      <h1>⚙️ Settings</h1>
+      <p>Customize your vOrbit browsing experience</p>
+    </div>
+
+    <nav class="settings-nav">
+      <button class="settings-nav-item active" data-section="general">General</button>
+      <button class="settings-nav-item" data-section="appearance">Appearance</button>
+      <button class="settings-nav-item" data-section="privacy">Privacy & Security</button>
+      <button class="settings-nav-item" data-section="search">Search Engine</button>
+      <button class="settings-nav-item" data-section="downloads">Downloads</button>
+      <button class="settings-nav-item" data-section="advanced">Advanced</button>
+    </nav>
+
+    <!-- General Settings -->
+    <div class="settings-section active" id="general">
+      <div class="setting-group">
+        <h3>Startup</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">On startup</div>
+            <div class="setting-description">Choose what happens when vOrbit starts</div>
+          </div>
+          <div class="setting-control">
+            <select id="startupBehavior">
+              <option value="home">Open homepage</option>
+              <option value="restore">Restore previous tabs</option>
+              <option value="blank">Open blank page</option>
+            </select>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Homepage</div>
+            <div class="setting-description">Set your homepage URL</div>
+          </div>
+          <div class="setting-control">
+            <input type="text" id="homepage" value="vorbit://home" placeholder="Enter URL">
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>New Tab Page</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Show quick links</div>
+            <div class="setting-description">Display frequently visited sites</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="quickLinks"></div>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Show search bar</div>
+            <div class="setting-description">Display search bar on new tab</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="searchBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appearance Settings -->
+    <div class="settings-section" id="appearance">
+      <div class="setting-group">
+        <h3>Theme</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Color theme</div>
+            <div class="setting-description">Choose your preferred theme</div>
+          </div>
+          <div class="setting-control">
+            <select id="theme">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+              <option value="system">System default</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Accent color</div>
+            <div class="setting-description">Customize accent color</div>
+          </div>
+          <div class="setting-control">
+            <input type="color" class="color-picker" id="accentColor" value="#4a9eff">
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Typography</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Font size</div>
+            <div class="setting-description">Adjust text size</div>
+          </div>
+          <div class="setting-control">
+            <select id="fontSize">
+              <option value="12">Small</option>
+              <option value="14" selected>Medium</option>
+              <option value="16">Large</option>
+              <option value="18">Extra Large</option>
+            </select>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Font family</div>
+            <div class="setting-description">Choose your preferred font</div>
+          </div>
+          <div class="setting-control">
+            <select id="fontFamily">
+              <option value="system">System Default</option>
+              <option value="roboto">Roboto</option>
+              <option value="opensans">Open Sans</option>
+              <option value="arial">Arial</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Layout</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Compact mode</div>
+            <div class="setting-description">Reduce spacing for more content</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch" data-setting="compactMode"></div>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Show bookmarks bar</div>
+            <div class="setting-description">Always show bookmarks toolbar</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch" data-setting="bookmarksBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy & Security Settings -->
+    <div class="settings-section" id="privacy">
+      <div class="setting-group">
+        <h3>Privacy</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Do Not Track</div>
+            <div class="setting-description">Send "Do Not Track" request</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="doNotTrack"></div>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Block third-party cookies</div>
+            <div class="setting-description">Prevent tracking cookies</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="blockCookies"></div>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Clear browsing data</div>
+            <div class="setting-description">Remove history, cookies, and cache</div>
+          </div>
+          <div class="setting-control">
+            <button onclick="clearData()">Clear Data</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Security</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Safe browsing</div>
+            <div class="setting-description">Warn about dangerous sites</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="safeBrowsing"></div>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">HTTPS-Only mode</div>
+            <div class="setting-description">Always use secure connections</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch" data-setting="httpsOnly"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Engine Settings -->
+    <div class="settings-section" id="search">
+      <div class="setting-group">
+        <h3>Default Search Engine</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Search engine</div>
+            <div class="setting-description">Choose your default search provider</div>
+          </div>
+          <div class="setting-control">
+            <select id="searchEngine">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="bing">Bing</option>
+              <option value="yahoo">Yahoo</option>
+              <option value="ecosia">Ecosia</option>
+            </select>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Search suggestions</div>
+            <div class="setting-description">Show search suggestions as you type</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="searchSuggestions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Downloads Settings -->
+    <div class="settings-section" id="downloads">
+      <div class="setting-group">
+        <h3>Download Location</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Download folder</div>
+            <div class="setting-description">Where downloads are saved</div>
+          </div>
+          <div class="setting-control">
+            <button onclick="chooseDownloadFolder()">Choose Folder</button>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Ask where to save files</div>
+            <div class="setting-description">Prompt for location each time</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch" data-setting="askDownloadLocation"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced Settings -->
+    <div class="settings-section" id="advanced">
+      <div class="setting-group">
+        <h3>Performance</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Hardware acceleration</div>
+            <div class="setting-description">Use GPU when available</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="hardwareAcceleration"></div>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Memory saver</div>
+            <div class="setting-description">Reduce memory usage of inactive tabs</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch" data-setting="memorySaver"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Developer</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Enable DevTools</div>
+            <div class="setting-description">Allow developer tools access</div>
+          </div>
+          <div class="setting-control">
+            <div class="toggle-switch active" data-setting="devTools"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Reset</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <div class="setting-label">Reset all settings</div>
+            <div class="setting-description">Restore default settings</div>
+          </div>
+          <div class="setting-control">
+            <button class="secondary" onclick="resetSettings()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navigation
+    document.querySelectorAll('.settings-nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const section = item.dataset.section;
+        
+        // Update nav
+        document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        
+        // Update sections
+        document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(section).classList.add('active');
+      });
+    });
+
+    // Toggle switches
+    document.querySelectorAll('.toggle-switch').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('active');
+        const setting = toggle.dataset.setting;
+        const value = toggle.classList.contains('active');
+        console.log(`Setting ${setting} = ${value}`);
+        // Save to settings
+      });
+    });
+
+    // Functions
+    function clearData() {
+      if (confirm('Are you sure you want to clear all browsing data?')) {
+        console.log('Clearing browsing data...');
+        alert('Browsing data cleared!');
+      }
+    }
+
+    function chooseDownloadFolder() {
+      console.log('Opening folder chooser...');
+      alert('Download folder selection coming soon!');
+    }
+
+    function resetSettings() {
+      if (confirm('Are you sure you want to reset all settings to default?')) {
+        console.log('Resetting settings...');
+        alert('Settings reset to default!');
+        location.reload();
+      }
+    }
+
+    // Load saved settings
+    window.addEventListener('load', () => {
+      console.log('Loading settings...');
+      // Load from storage
+    });
+  </script>
+</body>
+</html>

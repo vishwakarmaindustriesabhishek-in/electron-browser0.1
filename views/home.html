@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vOrbit Home</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .home-container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo-container {
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      box-shadow: 0 8px 32px rgba(74, 158, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #4a9eff 0%, #7b68ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #b0b0b0;
+      margin-bottom: 10px;
+    }
+
+    .powered-by {
+      font-size: 14px;
+      color: #808080;
+      margin-bottom: 40px;
+    }
+
+    .search-container {
+      margin-bottom: 60px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 600px;
+      padding: 16px 24px;
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      color: #ffffff;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-box:focus {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #4a9eff;
+      box-shadow: 0 0 0 4px rgba(74, 158, 255, 0.2);
+    }
+
+    .search-box::placeholder {
+      color: #808080;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .quick-link {
+      padding: 24px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .quick-link:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #4a9eff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(74, 158, 255, 0.2);
+    }
+
+    .quick-link-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .quick-link-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+
+    .feature-icon {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <div class="logo-container">
+      <img src="../icons/vorbit.png" alt="vOrbit" class="logo">
+      <h1>vOrbit</h1>
+      <p class="subtitle">by Viswakarma Industries</p>
+      <p class="powered-by">Powered by Vishwakarma Express • NeuroX AI</p>
+    </div>
+
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-box" 
+        placeholder="Search the web or enter a URL..."
+        id="homeSearch"
+      >
+    </div>
+
+    <div class="quick-links">
+      <a href="vorbit://bookmarks" class="quick-link">
+        <div class="quick-link-icon">⭐</div>
+        <div class="quick-link-title">Bookmarks</div>
+      </a>
+      <a href="vorbit://history" class="quick-link">
+        <div class="quick-link-icon">🕐</div>
+        <div class="quick-link-title">History</div>
+      </a>
+      <a href="vorbit://downloads" class="quick-link">
+        <div class="quick-link-icon">📥</div>
+        <div class="quick-link-title">Downloads</div>
+      </a>
+      <a href="vorbit://settings" class="quick-link">
+        <div class="quick-link-icon">⚙️</div>
+        <div class="quick-link-title">Settings</div>
+      </a>
+      <a href="vorbit://neurox" class="quick-link">
+        <div class="quick-link-icon">🤖</div>
+        <div class="quick-link-title">NeuroX AI</div>
+      </a>
+      <a href="vorbit://customize" class="quick-link">
+        <div class="quick-link-icon">🎨</div>
+        <div class="quick-link-title">Customize</div>
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">🚀</span>
+        <span>Fast & Secure</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🎨</span>
+        <span>Fully Customizable</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🤖</span>
+        <span>AI-Powered</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔒</span>
+        <span>Privacy Focused</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Handle search
+    const searchBox = document.getElementById('homeSearch');
+    if (searchBox) {
+      searchBox.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          const query = searchBox.value.trim();
+          if (query) {
+            // Check if it's a URL
+            if (query.includes('.') && !query.includes(' ')) {
+              window.location.href = query.startsWith('http') ? query : 'https://' + query;
+            } else {
+              // Search on Google
+              window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

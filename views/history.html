@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History - vOrbit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .history-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .history-header h1 {
+      font-size: 32px;
+    }
+
+    button {
+      background-color: #4a9eff;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #3a8eef;
+    }
+
+    button.danger {
+      background-color: #f44336;
+    }
+
+    button.danger:hover {
+      background-color: #d32f2f;
+    }
+
+    .search-bar {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #404040;
+    }
+
+    .filter-tab {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      color: #b0b0b0;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .filter-tab:hover {
+      color: #ffffff;
+    }
+
+    .filter-tab.active {
+      color: #4a9eff;
+      border-bottom-color: #4a9eff;
+    }
+
+    .history-group {
+      margin-bottom: 32px;
+    }
+
+    .history-group-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #b0b0b0;
+    }
+
+    .history-item {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .history-item:hover {
+      background-color: #3a3a3a;
+      border-color: #4a9eff;
+    }
+
+    .history-favicon {
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #3a3a3a;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .history-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-url {
+      font-size: 13px;
+      color: #808080;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-time {
+      font-size: 12px;
+      color: #808080;
+      flex-shrink: 0;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .history-item:hover .history-actions {
+      opacity: 1;
+    }
+
+    .history-action-btn {
+      width: 32px;
+      height: 32px;
+      padding: 6px;
+      background-color: #404040;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .history-action-btn:hover {
+      background-color: #4a9eff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #808080;
+    }
+
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="history-container">
+    <div class="history-header">
+      <h1>🕐 History</h1>
+      <button class="danger" onclick="clearHistory()">🗑️ Clear History</button>
+    </div>
+
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="Search history..." oninput="searchHistory(this.value)">
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterHistory('all')">All</button>
+      <button class="filter-tab" onclick="filterHistory('today')">Today</button>
+      <button class="filter-tab" onclick="filterHistory('yesterday')">Yesterday</button>
+      <button class="filter-tab" onclick="filterHistory('week')">This Week</button>
+      <button class="filter-tab" onclick="filterHistory('month')">This Month</button>
+    </div>
+
+    <div id="historyContent">
+      <!-- Today -->
+      <div class="history-group">
+        <div class="history-group-title">Today</div>
+        
+        <div class="history-item" onclick="visitUrl('https://google.com')">
+          <div class="history-favicon">🌐</div>
+          <div class="history-info">
+            <div class="history-title">Google</div>
+            <div class="history-url">https://google.com</div>
+          </div>
+          <div class="history-time">2:30 PM</div>
+          <div class="history-actions">
+            <button class="history-action-btn" onclick="event.stopPropagation(); deleteHistoryItem(1)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="history-item" onclick="visitUrl('vorbit://settings')">
+          <div class="history-favicon">⚙️</div>
+          <div class="history-info">
+            <div class="history-title">Settings - vOrbit</div>
+            <div class="history-url">vorbit://settings</div>
+          </div>
+          <div class="history-time">1:15 PM</div>
+          <div class="history-actions">
+            <button class="history-action-btn" onclick="event.stopPropagation(); deleteHistoryItem(2)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="history-item" onclick="visitUrl('https://github.com')">
+          <div class="history-favicon">💻</div>
+          <div class="history-info">
+            <div class="history-title">GitHub</div>
+            <div class="history-url">https://github.com</div>
+          </div>
+          <div class="history-time">12:45 PM</div>
+          <div class="history-actions">
+            <button class="history-action-btn" onclick="event.stopPropagation(); deleteHistoryItem(3)">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yesterday -->
+      <div class="history-group">
+        <div class="history-group-title">Yesterday</div>
+        
+        <div class="history-item" onclick="visitUrl('https://youtube.com')">
+          <div class="history-favicon">📺</div>
+          <div class="history-info">
+            <div class="history-title">YouTube</div>
+            <div class="history-url">https://youtube.com</div>
+          </div>
+          <div class="history-time">8:20 PM</div>
+          <div class="history-actions">
+            <button class="history-action-btn" onclick="event.stopPropagation(); deleteHistoryItem(4)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="history-item" onclick="visitUrl('vorbit://bookmarks')">
+          <div class="history-favicon">⭐</div>
+          <div class="history-info">
+            <div class="history-title">Bookmarks - vOrbit</div>
+            <div class="history-url">vorbit://bookmarks</div>
+          </div>
+          <div class="history-time">6:10 PM</div>
+          <div class="history-actions">
+            <button class="history-action-btn" onclick="event.stopPropagation(); deleteHistoryItem(5)">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- This Week -->
+      <div class="history-group">
+        <div class="history-group-title">This Week</div>
+        
+        <div class="history-item" onclick="visitUrl('https://stackoverflow.com')">
+          <div class="history-favicon">📚</div>
+          <div class="history-info">
+            <div class="history-title">Stack Overflow</div>
+            <div class="history-url">https://stackoverflow.com</div>
+          </div>
+          <div class="history-time">Oct 15, 3:45 PM</div>
+          <div class="history-actions">
+            <button class="history-action-btn" onclick="event.stopPropagation(); deleteHistoryItem(6)">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state (hidden by default) -->
+    <div class="empty-state" style="display: none;" id="emptyState">
+      <div class="empty-state-icon">🕐</div>
+      <h3>No browsing history</h3>
+      <p>Your browsing history will appear here</p>
+    </div>
+  </div>
+
+  <script>
+    function visitUrl(url) {
+      window.location.href = url;
+    }
+
+    function deleteHistoryItem(id) {
+      if (confirm('Remove this item from history?')) {
+        console.log('Deleting history item:', id);
+        // Remove from history
+      }
+    }
+
+    function clearHistory() {
+      if (confirm('Are you sure you want to clear all browsing history?')) {
+        console.log('Clearing all history...');
+        document.getElementById('historyContent').style.display = 'none';
+        document.getElementById('emptyState').style.display = 'block';
+      }
+    }
+
+    function searchHistory(query) {
+      console.log('Searching history:', query);
+      // Filter history items
+    }
+
+    function filterHistory(period) {
+      console.log('Filtering by:', period);
+      // Update active tab
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      // Filter history groups
+    }
+  </script>
+</body>
+</html>

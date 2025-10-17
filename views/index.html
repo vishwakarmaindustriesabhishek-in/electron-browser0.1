@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>vOrbit Browser</title>
+  <link rel="stylesheet" href="../src/renderer/css/main.css">
+  <link rel="stylesheet" href="../src/renderer/css/tabs.css">
+  <link rel="stylesheet" href="../src/renderer/css/navigation.css">
+</head>
+<body>
+  <!-- Browser Window -->
+  <div class="browser-window">
+    
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <div class="tabs-container" id="tabsContainer">
+        <!-- Tabs will be added here dynamically -->
+      </div>
+      <button class="new-tab-btn" id="newTabBtn" title="New Tab">
+        <img src="../icons/library_add_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="New Tab">
+      </button>
+      <div class="window-controls">
+        <button class="window-btn minimize-btn" id="minimizeBtn" title="Minimize">
+          <img src="../icons/minimize_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Minimize">
+        </button>
+        <button class="window-btn maximize-btn" id="maximizeBtn" title="Maximize">
+          <img src="../icons/fullscreen_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Maximize">
+        </button>
+        <button class="window-btn close-btn" id="closeBtn" title="Close">
+          <img src="../icons/close_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Close">
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navigation-bar">
+      <div class="nav-controls">
+        <button class="nav-btn back-btn" id="backBtn" title="Back" disabled>
+          <img src="../icons/arrow_back_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Back">
+        </button>
+        <button class="nav-btn forward-btn" id="forwardBtn" title="Forward" disabled>
+          <img src="../icons/arrow_forward_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Forward">
+        </button>
+        <button class="nav-btn refresh-btn" id="refreshBtn" title="Refresh">
+          <img src="../icons/refresh_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Refresh">
+        </button>
+        <button class="nav-btn home-btn" id="homeBtn" title="Home">
+          <img src="../icons/home_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Home">
+        </button>
+      </div>
+
+      <div class="address-bar-container">
+        <div class="address-bar">
+          <div class="security-indicator" id="securityIndicator">
+            <img src="../icons/key_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Secure">
+          </div>
+          <input 
+            type="text" 
+            class="url-input" 
+            id="urlInput" 
+            placeholder="Search or enter website address"
+            autocomplete="off"
+          >
+          <button class="bookmark-btn" id="bookmarkBtn" title="Bookmark this page">
+            <img src="../icons/star_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Bookmark">
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <button class="toolbar-btn neurox-btn" id="neuroxBtn" title="NeuroX AI Assistant">
+          <img src="../icons/neurox.png" alt="NeuroX AI" style="width: 24px; height: 24px; border-radius: 50%;">
+        </button>
+        <button class="toolbar-btn downloads-btn" id="downloadsBtn" title="Downloads">
+          <img src="../icons/download_for_offline_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Downloads">
+        </button>
+        <button class="toolbar-btn settings-btn" id="settingsBtn" title="Settings">
+          <img src="../icons/settings_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Settings">
+        </button>
+        <button class="toolbar-btn menu-btn" id="menuBtn" title="Menu">
+          <img src="../icons/more_vert_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Menu">
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Progress Bar -->
+    <div class="loading-progress hidden" id="loadingProgress">
+      <div class="progress-bar-fill"></div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area" id="contentArea">
+      <!-- WebViews will be added here dynamically -->
+    </div>
+
+    <!-- Find in Page Bar (Hidden by default) -->
+    <div class="find-bar hidden" id="findBar">
+      <input type="text" class="find-input" id="findInput" placeholder="Find in page...">
+      <div class="find-controls">
+        <span class="find-results" id="findResults">0/0</span>
+        <button class="find-btn" id="findPrevBtn" title="Previous">
+          <img src="../icons/arrow_back_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Previous">
+        </button>
+        <button class="find-btn" id="findNextBtn" title="Next">
+          <img src="../icons/arrow_forward_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Next">
+        </button>
+        <button class="find-btn" id="closeFindBtn" title="Close">
+          <img src="../icons/close_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Close">
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar">
+      <div class="status-left">
+        <span class="status-text" id="statusText"></span>
+      </div>
+      <div class="status-right">
+        <span class="zoom-level" id="zoomLevel">100%</span>
+      </div>
+    </div>
+
+    <!-- AI Sidebar (Hidden by default) -->
+    <div class="ai-sidebar hidden" id="aiSidebar">
+      <div class="ai-sidebar-header">
+        <img src="../icons/neurox.png" alt="NeuroX" class="ai-logo">
+        <h3>NeuroX AI</h3>
+        <button class="close-sidebar-btn" id="closeSidebarBtn">
+          <img src="../icons/close_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Close">
+        </button>
+      </div>
+      <div class="ai-sidebar-content">
+        <div class="ai-chat-container" id="aiChatContainer">
+          <div class="ai-welcome">
+            <p>Hello! I'm NeuroX, your AI assistant. How can I help you today?</p>
+          </div>
+        </div>
+        <div class="ai-input-container">
+          <input 
+            type="text" 
+            class="ai-input" 
+            id="aiInput" 
+            placeholder="Ask NeuroX anything..."
+          >
+          <button class="ai-send-btn" id="aiSendBtn">
+            <img src="../icons/arrow_forward_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Send">
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load Scripts -->
+  <script src="../src/renderer/js/settings.js"></script>
+  <script src="../src/renderer/js/bookmarks.js"></script>
+  <script src="../src/renderer/js/history.js"></script>
+  <script src="../src/renderer/js/browser.js"></script>
+  <script src="../src/renderer/js/tabs.js"></script>
+  <script src="../src/renderer/js/navigation.js"></script>
+  <script src="../src/renderer/js/neurox-ai.js"></script>
+  <script src="../src/renderer/js/find-in-page.js"></script>
+</body>
+</html>

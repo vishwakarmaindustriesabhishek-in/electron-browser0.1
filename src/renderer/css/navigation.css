@@ -1,0 +1,225 @@
+/**
+ * Navigation Bar Styles
+ */
+
+.navigation-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  height: 48px;
+}
+
+/* Navigation Controls */
+.nav-controls {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.nav-btn:hover:not(:disabled) {
+  background-color: var(--bg-tertiary);
+}
+
+.nav-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Address Bar Container */
+.address-bar-container {
+  flex: 1;
+  max-width: 800px;
+}
+
+.address-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0 var(--spacing-md);
+  height: 36px;
+  transition: all var(--transition-fast);
+}
+
+.address-bar:focus-within {
+  background-color: var(--bg-primary);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.2);
+}
+
+/* Security Indicator */
+.security-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.security-indicator img {
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+  opacity: 0.6;
+}
+
+.security-indicator.secure img {
+  filter: invert(0.7) sepia(1) saturate(5) hue-rotate(80deg);
+  opacity: 1;
+}
+
+.security-indicator.insecure img {
+  filter: invert(0.5) sepia(1) saturate(5) hue-rotate(0deg);
+  opacity: 1;
+}
+
+/* URL Input */
+.url-input {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.url-input:focus {
+  outline: none;
+  background: none;
+  border: none;
+}
+
+/* Bookmark Button */
+.bookmark-btn {
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+}
+
+.bookmark-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.bookmark-btn.bookmarked img {
+  filter: invert(0.7) sepia(1) saturate(5) hue-rotate(30deg);
+}
+
+.bookmark-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Toolbar Controls */
+.toolbar-controls {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-left: auto;
+}
+
+.toolbar-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.toolbar-btn:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.toolbar-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* NeuroX Button Special Styling */
+.neurox-btn {
+  position: relative;
+}
+
+.neurox-btn::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.neurox-btn.active::after {
+  opacity: 1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* Suggestions Dropdown */
+.suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: var(--spacing-xs);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.suggestion-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.suggestion-icon {
+  width: 20px;
+  height: 20px;
+  filter: invert(1);
+  opacity: 0.6;
+}
+
+.suggestion-text {
+  flex: 1;
+  font-size: 14px;
+}
+
+.suggestion-url {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

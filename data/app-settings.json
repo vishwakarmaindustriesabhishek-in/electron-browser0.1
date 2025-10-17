@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "theme": "dark",
+  "homepage": "vorbit://home",
+  "searchEngine": "google",
+  "downloadPath": "",
+  "privacy": {
+    "doNotTrack": true,
+    "blockThirdPartyCookies": false
+  },
+  "appearance": {
+    "fontSize": 14,
+    "fontFamily": "system",
+    "compactMode": false
+  },
+  "startup": {
+    "restoreTabs": true,
+    "openHomepage": true
+  },
+  "ai": {
+    "enabled": true,
+    "autoSummarize": false,
+    "language": "en"
+  }
+}

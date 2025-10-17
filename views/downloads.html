@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads - vOrbit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .downloads-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .downloads-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .downloads-header h1 {
+      font-size: 32px;
+    }
+
+    button {
+      background-color: #4a9eff;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #3a8eef;
+    }
+
+    button.secondary {
+      background-color: #3a3a3a;
+    }
+
+    button.secondary:hover {
+      background-color: #4a4a4a;
+    }
+
+    .download-item {
+      background-color: #2a2a2a;
+      border: 1px solid #404040;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+      transition: all 0.3s;
+    }
+
+    .download-item:hover {
+      background-color: #3a3a3a;
+      border-color: #4a9eff;
+    }
+
+    .download-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .download-icon {
+      width: 48px;
+      height: 48px;
+      background-color: #3a3a3a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .download-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .download-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .download-details {
+      font-size: 12px;
+      color: #808080;
+    }
+
+    .download-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .download-action-btn {
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+      background-color: #404040;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .download-action-btn:hover {
+      background-color: #4a9eff;
+    }
+
+    .download-progress {
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background-color: #404040;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4a9eff, #7b68ee);
+      transition: width 0.3s;
+      border-radius: 3px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #b0b0b0;
+    }
+
+    .download-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .status-downloading {
+      background-color: rgba(74, 158, 255, 0.2);
+      color: #4a9eff;
+    }
+
+    .status-completed {
+      background-color: rgba(76, 175, 80, 0.2);
+      color: #4caf50;
+    }
+
+    .status-paused {
+      background-color: rgba(255, 152, 0, 0.2);
+      color: #ff9800;
+    }
+
+    .status-failed {
+      background-color: rgba(244, 67, 54, 0.2);
+      color: #f44336;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: #808080;
+    }
+
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #404040;
+    }
+
+    .filter-tab {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      color: #b0b0b0;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .filter-tab:hover {
+      color: #ffffff;
+    }
+
+    .filter-tab.active {
+      color: #4a9eff;
+      border-bottom-color: #4a9eff;
+    }
+  </style>
+</head>
+<body>
+  <div class="downloads-container">
+    <div class="downloads-header">
+      <h1>📥 Downloads</h1>
+      <div style="display: flex; gap: 12px;">
+        <button class="secondary" onclick="openDownloadFolder()">📁 Open Folder</button>
+        <button class="secondary" onclick="clearCompleted()">🗑️ Clear Completed</button>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterDownloads('all')">All</button>
+      <button class="filter-tab" onclick="filterDownloads('downloading')">Downloading</button>
+      <button class="filter-tab" onclick="filterDownloads('completed')">Completed</button>
+      <button class="filter-tab" onclick="filterDownloads('failed')">Failed</button>
+    </div>
+
+    <div id="downloadsContent">
+      <!-- Active Download -->
+      <div class="download-item">
+        <div class="download-header">
+          <div class="download-icon">📄</div>
+          <div class="download-info">
+            <div class="download-name">vOrbit-Setup-0.1.0.exe</div>
+            <div class="download-details">125.4 MB • https://download.vorbit.com</div>
+          </div>
+          <span class="download-status status-downloading">Downloading</span>
+          <div class="download-actions">
+            <button class="download-action-btn" onclick="pauseDownload(1)" title="Pause">⏸️</button>
+            <button class="download-action-btn" onclick="cancelDownload(1)" title="Cancel">✖️</button>
+          </div>
+        </div>
+        <div class="download-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 65%;"></div>
+          </div>
+          <div class="progress-info">
+            <span>81.5 MB of 125.4 MB</span>
+            <span>2.5 MB/s • 18 seconds left</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paused Download -->
+      <div class="download-item">
+        <div class="download-header">
+          <div class="download-icon">🎵</div>
+          <div class="download-info">
+            <div class="download-name">music-collection.zip</div>
+            <div class="download-details">450 MB • https://files.example.com</div>
+          </div>
+          <span class="download-status status-paused">Paused</span>
+          <div class="download-actions">
+            <button class="download-action-btn" onclick="resumeDownload(2)" title="Resume">▶️</button>
+            <button class="download-action-btn" onclick="cancelDownload(2)" title="Cancel">✖️</button>
+          </div>
+        </div>
+        <div class="download-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 35%;"></div>
+          </div>
+          <div class="progress-info">
+            <span>157.5 MB of 450 MB</span>
+            <span>Paused</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completed Downloads -->
+      <div class="download-item">
+        <div class="download-header">
+          <div class="download-icon">🖼️</div>
+          <div class="download-info">
+            <div class="download-name">wallpaper-4k.jpg</div>
+            <div class="download-details">8.2 MB • Completed 5 minutes ago</div>
+          </div>
+          <span class="download-status status-completed">Completed</span>
+          <div class="download-actions">
+            <button class="download-action-btn" onclick="openFile(3)" title="Open">📂</button>
+            <button class="download-action-btn" onclick="showInFolder(3)" title="Show in folder">📁</button>
+            <button class="download-action-btn" onclick="deleteDownload(3)" title="Delete">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-item">
+        <div class="download-header">
+          <div class="download-icon">📦</div>
+          <div class="download-info">
+            <div class="download-name">nodejs-installer.msi</div>
+            <div class="download-details">32.5 MB • Completed 1 hour ago</div>
+          </div>
+          <span class="download-status status-completed">Completed</span>
+          <div class="download-actions">
+            <button class="download-action-btn" onclick="openFile(4)" title="Open">📂</button>
+            <button class="download-action-btn" onclick="showInFolder(4)" title="Show in folder">📁</button>
+            <button class="download-action-btn" onclick="deleteDownload(4)" title="Delete">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Failed Download -->
+      <div class="download-item">
+        <div class="download-header">
+          <div class="download-icon">❌</div>
+          <div class="download-info">
+            <div class="download-name">large-file.iso</div>
+            <div class="download-details">4.7 GB • Failed: Network error</div>
+          </div>
+          <span class="download-status status-failed">Failed</span>
+          <div class="download-actions">
+            <button class="download-action-btn" onclick="retryDownload(5)" title="Retry">🔄</button>
+            <button class="download-action-btn" onclick="deleteDownload(5)" title="Delete">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state (hidden by default) -->
+    <div class="empty-state" style="display: none;" id="emptyState">
+      <div class="empty-state-icon">📥</div>
+      <h3>No downloads yet</h3>
+      <p>Your downloaded files will appear here</p>
+    </div>
+  </div>
+
+  <script>
+    function pauseDownload(id) {
+      console.log('Pausing download:', id);
+      // Update UI to paused state
+    }
+
+    function resumeDownload(id) {
+      console.log('Resuming download:', id);
+      // Resume download
+    }
+
+    function cancelDownload(id) {
+      if (confirm('Cancel this download?')) {
+        console.log('Cancelling download:', id);
+        // Cancel and remove
+      }
+    }
+
+    function openFile(id) {
+      console.log('Opening file:', id);
+      // Open downloaded file
+    }
+
+    function showInFolder(id) {
+      console.log('Showing in folder:', id);
+      // Show file in system file manager
+    }
+
+    function deleteDownload(id) {
+      if (confirm('Delete this download?')) {
+        console.log('Deleting download:', id);
+        // Remove from list
+      }
+    }
+
+    function retryDownload(id) {
+      console.log('Retrying download:', id);
+      // Retry failed download
+    }
+
+    function openDownloadFolder() {
+      console.log('Opening downloads folder...');
+      // Open system downloads folder
+    }
+
+    function clearCompleted() {
+      if (confirm('Clear all completed downloads from the list?')) {
+        console.log('Clearing completed downloads...');
+        // Remove completed items
+      }
+    }
+
+    function filterDownloads(filter) {
+      console.log('Filtering by:', filter);
+      // Update active tab
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      // Filter download items
+    }
+
+    // Simulate download progress
+    setInterval(() => {
+      const progressFill = document.querySelector('.progress-fill');
+      if (progressFill) {
+        let currentWidth = parseInt(progressFill.style.width);
+        if (currentWidth < 100) {
+          progressFill.style.width = (currentWidth + 1) + '%';
+        }
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

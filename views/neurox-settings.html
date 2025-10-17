@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroX AI Settings - vOrbit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .settings-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .neurox-logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+
+    .setting-group {
+      background-color: #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .setting-group h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #4a9eff;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #404040;
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 14px;
+    }
+
+    .setting-description {
+      font-size: 12px;
+      color: #808080;
+      margin-top: 4px;
+    }
+
+    select {
+      background-color: #3a3a3a;
+      border: 1px solid #404040;
+      border-radius: 6px;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 14px;
+      min-width: 200px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      background-color: #404040;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .toggle-switch.active {
+      background-color: #4a9eff;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(24px);
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="header">
+      <img src="../icons/neurox.png" alt="NeuroX AI" class="neurox-logo">
+      <h1>NeuroX AI Settings</h1>
+      <p class="subtitle">Configure your AI assistant</p>
+    </div>
+
+    <div class="setting-group">
+      <h3>General</h3>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Enable NeuroX AI</div>
+          <div class="setting-description">Turn AI features on or off</div>
+        </div>
+        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">AI Response Style</div>
+          <div class="setting-description">Choose how AI responds</div>
+        </div>
+        <select>
+          <option>Conversational</option>
+          <option>Professional</option>
+          <option>Technical</option>
+          <option>Casual</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <h3>Features</h3>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Auto-Summarize Pages</div>
+          <div class="setting-description">Automatically summarize long articles</div>
+        </div>
+        <div class="toggle-switch" onclick="this.classList.toggle('active')"></div>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Smart Search</div>
+          <div class="setting-description">AI-powered search suggestions</div>
+        </div>
+        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Translation</div>
+          <div class="setting-description">AI-powered page translation</div>
+        </div>
+        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <h3>Privacy</h3>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Local Processing</div>
+          <div class="setting-description">Process AI requests locally when possible</div>
+        </div>
+        <div class="toggle-switch" onclick="this.classList.toggle('active')"></div>
+      </div>
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Save Conversations</div>
+          <div class="setting-description">Keep AI chat history</div>
+        </div>
+        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

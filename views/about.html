@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About vOrbit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .about-container {
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .logo-section {
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      box-shadow: 0 8px 32px rgba(74, 158, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #4a9eff 0%, #7b68ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .version {
+      font-size: 18px;
+      color: #b0b0b0;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .company {
+      font-size: 16px;
+      color: #808080;
+      margin-bottom: 40px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s;
+    }
+
+    .info-card:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: #4a9eff;
+      transform: translateY(-4px);
+    }
+
+    .info-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: #808080;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .info-value {
+      font-size: 16px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .features-section {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+
+    .features-section h2 {
+      font-size: 24px;
+      margin-bottom: 24px;
+      color: #4a9eff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+    }
+
+    .feature-text {
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    .links-section {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .link-btn {
+      background-color: #4a9eff;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-btn:hover {
+      background-color: #3a8eef;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+    }
+
+    .link-btn.secondary {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .link-btn.secondary:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .credits {
+      font-size: 14px;
+      color: #808080;
+      line-height: 1.8;
+    }
+
+    .credits strong {
+      color: #b0b0b0;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(74, 158, 255, 0.2), rgba(123, 104, 238, 0.2));
+      border: 1px solid rgba(74, 158, 255, 0.3);
+      border-radius: 20px;
+      padding: 8px 16px;
+      margin: 20px auto;
+      font-size: 14px;
+    }
+
+    .ai-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="about-container">
+    <div class="logo-section">
+      <img src="../icons/vorbit.png" alt="vOrbit" class="logo">
+      <h1>vOrbit</h1>
+      <div class="version">Version 0.1.0</div>
+      <div class="tagline">A Full-Featured AI-Powered Web Browser</div>
+      <div class="company">by Viswakarma Industries</div>
+      
+      <div class="ai-badge">
+        <img src="../icons/neurox.png" alt="NeuroX" class="ai-logo">
+        <span>Powered by Vishwakarma Express • NeuroX AI</span>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🚀</div>
+        <div class="info-label">Status</div>
+        <div class="info-value">Production Ready</div>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon">⚡</div>
+        <div class="info-label">Engine</div>
+        <div class="info-value">Chromium</div>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon">📦</div>
+        <div class="info-label">Framework</div>
+        <div class="info-value">Electron 28</div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <h2>✨ Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🗂️</span>
+          <span class="feature-text">Multi-tab Browsing</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🤖</span>
+          <span class="feature-text">NeuroX AI</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🎨</span>
+          <span class="feature-text">Fully Customizable</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <span class="feature-text">Privacy Focused</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⭐</span>
+          <span class="feature-text">Bookmarks</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📥</span>
+          <span class="feature-text">Download Manager</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🕐</span>
+          <span class="feature-text">History Tracking</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⚙️</span>
+          <span class="feature-text">Advanced Settings</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="links-section">
+      <a href="vorbit://home" class="link-btn">
+        <span>🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="vorbit://settings" class="link-btn secondary">
+        <span>⚙️</span>
+        <span>Settings</span>
+      </a>
+      <a href="#" onclick="checkUpdates()" class="link-btn secondary">
+        <span>🔄</span>
+        <span>Check for Updates</span>
+      </a>
+    </div>
+
+    <div class="credits">
+      <p><strong>Company:</strong> Viswakarma Industries</p>
+      <p><strong>Powered by:</strong> Vishwakarma Express</p>
+      <p><strong>AI Technology:</strong> NeuroX AI</p>
+      <p><strong>License:</strong> MIT License</p>
+      <p style="margin-top: 20px;">
+        <strong>Built with:</strong> Electron, Chromium, Node.js<br>
+        <strong>Icons:</strong> Material Design Icons
+      </p>
+      <p style="margin-top: 20px; font-size: 12px;">
+        © 2025 Viswakarma Industries. All rights reserved.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function checkUpdates() {
+      alert('You are running the latest version of vOrbit (0.1.0)');
+    }
+  </script>
+</body>
+</html>
