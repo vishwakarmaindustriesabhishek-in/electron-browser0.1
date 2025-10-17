@@ -60,7 +60,8 @@
 
 1. **Clone or download the repository**
    ```bash
-   cd /home/vishwakarma/Downloads/vOrbit
+   git clone https://github.com/vishwakarmaindustriesabhishek-in/electron-browser0.1.git
+   cd electron-browser0.1
    ```
 
 2. **Install dependencies**
@@ -176,7 +177,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🤝 Support
 
-- **Issues:** [GitHub Issues](https://github.com/viswakarma/vorbit/issues)
+- **Issues:** [GitHub Issues](https://github.com/vishwakarmaindustriesabhishek-in/electron-browser0.1/issues)
 - **Documentation:** [User Guide](docs/USER_GUIDE.md)
 - **Email:** support@viswakarma.com
 
